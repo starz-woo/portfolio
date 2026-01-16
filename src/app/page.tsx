@@ -552,7 +552,7 @@ export default function Home() {
                 </Magnet>
                 <Magnet magnetStrength={0.2}>
                   <Link
-                    href="https://www.linkedin.com/in/hyunwoo-cho"
+                    href="https://www.linkedin.com/in/%ED%98%84%EC%9A%B0-%EC%A1%B0-8a6800393/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center gap-3 rounded-2xl border-2 border-zinc-200 bg-white/80 px-6 py-3 font-medium text-zinc-700 backdrop-blur-sm transition-all duration-300 hover:border-blue-400 hover:shadow-lg dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-blue-500"
