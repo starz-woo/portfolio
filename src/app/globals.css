@@ -1,61 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #141414;
+  --foreground: #e5e5e5;
+  --nf-red: #e50914;
+  --nf-red-hover: #f40612;
+  --nf-card: #181818;
+  --nf-card-hover: #252525;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-nf-red: var(--nf-red);
+  --color-nf-red-hover: var(--nf-red-hover);
+  --color-nf-card: var(--nf-card);
+  --color-nf-card-hover: var(--nf-card-hover);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-}
-
-/* Custom animations */
-@keyframes wave {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(20deg);
-  }
-  75% {
-    transform: rotate(-15deg);
-  }
-}
-
-@keyframes blink {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  51%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.animate-wave {
-  animation: wave 1.5s ease-in-out infinite;
-}
-
-.animate-blink {
-  animation: blink 1s step-end infinite;
 }
 
 /* Smooth scrolling */
@@ -65,12 +33,13 @@ html {
 
 /* Selection color */
 ::selection {
-  background-color: rgba(99, 102, 241, 0.3);
+  background-color: rgba(229, 9, 20, 0.4);
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar - Netflix dark */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -78,48 +47,93 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
-  border-radius: 4px;
+  background: #404040;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1aa;
+  background: #555;
 }
 
-@media (prefers-color-scheme: dark) {
-  ::-webkit-scrollbar-thumb {
-    background: #3f3f46;
-  }
+/* Horizontal scroll row - hide scrollbar */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: #52525b;
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Modal slide up animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-/* Blob animation */
-@keyframes blob {
+/* DEVFLIX intro animations */
+@keyframes nf-zoom {
   0% {
-    transform: translate(0, 0) scale(1);
+    transform: scale(0.5);
+    opacity: 0;
   }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
+  20% {
+    transform: scale(1);
+    opacity: 1;
   }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
+  80% {
+    transform: scale(1);
+    opacity: 1;
   }
   100% {
-    transform: translate(0, 0) scale(1);
+    transform: scale(1.5);
+    opacity: 0;
   }
 }
 
-.animate-blob {
-  animation: blob 7s infinite;
+@keyframes nf-glow {
+  0% {
+    filter: brightness(0.3);
+  }
+  30% {
+    filter: brightness(1.4);
+    text-shadow: 0 0 60px rgba(229, 9, 20, 0.8), 0 0 120px rgba(229, 9, 20, 0.4);
+  }
+  60% {
+    filter: brightness(1);
+  }
+  100% {
+    filter: brightness(0.5);
+  }
 }
 
-.animation-delay-2000 {
-  animation-delay: 2s;
+/* Hero gradient background */
+@keyframes hero-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
-.animation-delay-4000 {
-  animation-delay: 4s;
+.hero-gradient-bg {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 20%, #0a0a1a 40%, #141414 60%, #1a0a0a 80%, #0a0a0a 100%);
+  background-size: 400% 400%;
+  animation: hero-shift 15s ease-in-out infinite;
+}
+
+.nf-intro-logo {
+  animation: nf-zoom 2.8s ease-in-out forwards;
+}
+
+.nf-intro-text {
+  text-shadow: 0 0 40px rgba(229, 9, 20, 0.6), 0 0 80px rgba(229, 9, 20, 0.3);
+  animation: nf-glow 2.8s ease-in-out;
 }
