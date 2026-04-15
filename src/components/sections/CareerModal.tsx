@@ -2,14 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import {
-  X,
-  ChevronDown,
-  Play,
-  Mail,
-  Github,
-  Linkedin,
-} from "lucide-react";
+import { X, ChevronDown, Play, Mail, Github, Linkedin } from "lucide-react";
+import { WigtnIcon } from "@/components/shared/Icons";
 import Image from "next/image";
 
 type Episode = {
@@ -215,13 +209,13 @@ export function CareerModal({ onClose }: { onClose: () => void }) {
 
           {/* Tagline */}
           <p className="mt-2 text-sm font-semibold text-white">
-            AI Product Developer
+            AI Product Engineer
           </p>
 
           {/* Description */}
           <p className="mt-4 text-sm leading-relaxed text-zinc-300">
-            React, Next.js, React Native으로 프로덕트를 만들고 AI를 핵심
-            기능으로 활용한 서비스를 개발합니다.
+            React, Next.js, React Native로 프로덕트를 만들고 AI를 핵심 기능으로
+            활용한 서비스를 개발합니다.
           </p>
           <p className="mt-2 text-xs text-zinc-500">
             출연: React, Next.js, TypeScript, Python ... 더 보기
@@ -238,7 +232,7 @@ export function CareerModal({ onClose }: { onClose: () => void }) {
                 : "text-zinc-500"
             }`}
           >
-            회차
+            경력
           </button>
           <button
             onClick={() => setActiveTab("similar")}
@@ -248,7 +242,7 @@ export function CareerModal({ onClose }: { onClose: () => void }) {
                 : "text-zinc-500"
             }`}
           >
-            비슷한 콘텐츠
+            연락하기
           </button>
         </div>
 
@@ -313,11 +307,19 @@ export function CareerModal({ onClose }: { onClose: () => void }) {
                 <Linkedin className="h-5 w-5 text-blue-500" />
                 LinkedIn
               </Link>
+              <Link
+                href="https://wigtn.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-md bg-zinc-800 px-4 py-3 text-sm text-zinc-300 transition-colors hover:bg-zinc-700"
+              >
+                <WigtnIcon className="h-5 w-5 text-purple-400" />
+                WIGTN
+              </Link>
             </div>
           </div>
         )}
       </div>
-
     </div>
   );
 }

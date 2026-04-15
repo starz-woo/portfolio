@@ -28,6 +28,22 @@ export function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
+export function WigtnIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3 5l3 14 6-10 6 10 3-14" />
+    </svg>
+  );
+}
+
 export function LinkedInIcon({
   className = "h-4 w-4",
 }: { className?: string }) {

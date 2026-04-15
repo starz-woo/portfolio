@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { FadeInSection } from "@/components/shared/FadeInSection";
-import { EmailIcon, GithubIcon, LinkedInIcon } from "@/components/shared/Icons";
+import {
+  EmailIcon,
+  GithubIcon,
+  LinkedInIcon,
+  WigtnIcon,
+} from "@/components/shared/Icons";
 
 export function ContactSection() {
   return (
@@ -41,6 +46,15 @@ export function ContactSection() {
               >
                 <LinkedInIcon className="h-4 w-4" />
                 LinkedIn
+              </Link>
+              <Link
+                href="https://wigtn.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 rounded bg-zinc-700/50 px-5 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-700"
+              >
+                <WigtnIcon className="h-4 w-4" />
+                WIGTN
               </Link>
             </div>
           </div>

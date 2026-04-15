@@ -70,6 +70,16 @@ export function ProjectDetailModal({
               title={`${project.title} video`}
               className="h-full w-full"
             />
+          ) : project.video && /\.(mp4|webm|mov)$/i.test(project.video) ? (
+            <video
+              src={project.video}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              className="h-full w-full object-cover"
+            />
           ) : project.image ? (
             <Image
               src={project.image}
